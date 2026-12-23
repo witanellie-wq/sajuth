@@ -5,6 +5,7 @@ import { unlock } from "@/lib/interpret";
 import { todayFortune, TODAY_PREFIX } from "@/lib/today";
 import { DISCLAIMER, pickLang } from "@/lib/i18n";
 import ResultView, { type Reading } from "@/components/ResultView";
+import DangsajuCards from "@/components/DangsajuCards";
 
 // Shareable read-only reading page — the viral share target (/result/:id).
 // Force per-request rendering so the daily fortune refreshes on every visit.
@@ -73,6 +74,7 @@ export default async function ResultPage({
           {T.edit}
         </a>
       </header>
+      <DangsajuCards chart={reading.chart} lang={lang} />
       <ResultView initial={initial} />
       <p className="mt-6 text-center">
         <a href="/" className="text-sm text-rosewood underline">

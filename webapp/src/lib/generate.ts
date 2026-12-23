@@ -11,6 +11,7 @@ import type { CompatSection, Compatibility } from "./compat";
 import type { ReportSection } from "./interpret";
 import { analyzeStrength } from "./strength";
 import { findSinsal } from "./sinsal";
+import { dangsajuFact } from "./dangsaju";
 import { factSheet, crossSpouseFact } from "./myeongri";
 import { remedyFactPersonal, remedyFactCouple } from "./remedy";
 import type { Lang } from "./i18n";
@@ -368,6 +369,7 @@ export async function translateSection(
 
 const READING_CATEGORIES: ReportCategory[] = [
   { label: "전체 총평", spec: "이 사람을 한 문장으로 정의(계절+일간 비유, 예: '한겨울의 태양')하고, 타고난 성격의 매력과 이 사주의 가장 큰 복을 좋은 쪽으로 총정리. 뒤 파트 내용은 미리 쓰지 말 것." },
+  { label: "인생 4계절(당사주)", spec: "[검증된 사실]의 당사주 별(초년·청년·중년·말년)만 사용. 소제목 1: 초년·청년운 별, 소제목 2: 중년·말년운 별. 각 별의 뜻을 그 시기의 생활 장면으로 풀고, 사주(일간·용신·대운)와 같은 방향인 지점을 한 줄씩 연결하라(예: '중년 천역성 + 사주 역마 → 해외·이동이 기회'). 천액·천파·천고 같은 별도 '커지는 시기·챙길 점 + 사주로 본 보완법'으로 긍정적으로. 시간 미상이면 말년운은 쓰지 마라. 세부 판단(점수·용신)은 사주가 기준이고 당사주와 모순되게 쓰지 마라." },
   { label: "인기·매력운", spec: "[검증된 사실]·신살 목록의 인기 신살(도화살·홍염살)이 목록에 있으면 첫 소제목에서 어떤 매력인지 구체적으로 다룬다. 목록에 없으면 '없다'는 말은 하지 말고, 이 사람만의 매력 방식을 좋은 쪽으로 쓴다. 두 번째 소제목은 천을귀인·문창귀인·화개·역마·괴강·백호·양인 등 목록에 있는 나머지 신살을 장점 위주로." },
   { label: "연애운", spec: "[검증된 사실]의 배우자성(여자=관성, 남자=재성)으로 시작: 그 기운이 사주에 드러났는지(천간)·지지에 있는지·지장간에 숨었는지·없는지에 따라 인연이 일찍/뚜렷하게 오는지, 늦게·숨어서 오는지 설명하고, 어떤 오행 기운을 타고난 사람이 들어오는지(예: 수(水) 기운이 강한 사람) 구체적으로. 정관·편관 혼잡이면 끌리는 두 타입을 설명. 두 번째 소제목: 사랑하는 방식과 빛나는 순간, 짧은 주의점 하나." },
   { label: "결혼운", spec: "배우자궁(일지)의 십신과 배우자성 상태로 잘 맞는 배우자상(배우자성 오행 + 내 용신 오행을 가진 사람 = 채워주는 사람), 결혼 생활의 모습, 배우자성·용신 기운이 들어오는 대운·세운 연도로 좋은 시기." },
@@ -418,6 +420,7 @@ function readingPrompt(
       gender: profile.gender,
       birth: { year: chart.solarUsed.y, month: chart.solarUsed.m, day: chart.solarUsed.d },
     }) +
+    `\n${dangsajuFact(chart)}` +
     `\n${remedyFactPersonal(chart)}` +
     `\n\n호칭 규칙: 의뢰인은 반드시 "${name}"(으)로 지칭하고, A나 '고객' 같은 임의 약칭을 만들지 마라. ` +
     `나이를 자연스럽게 활용하라(예: "${name}님은 지금 서른 즈음의…").` +

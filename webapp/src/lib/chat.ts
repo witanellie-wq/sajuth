@@ -4,6 +4,7 @@ import { db } from "./users";
 import { store, compatStore } from "./store";
 import { factSheet, crossSpouseFact } from "./myeongri";
 import type { SajuChart } from "./saju";
+import { dangsajuFact } from "./dangsaju";
 
 export type TargetKind = "reading" | "compat";
 export const FREE_QUESTIONS = 1;
@@ -108,6 +109,7 @@ export async function chatFacts(kind: TargetKind, id: string): Promise<{ facts: 
     const facts =
       `이름: ${name} / 성별: ${r.input.gender ?? "미상"}\n` +
       factSheet(r.chart, { gender: r.input.gender, birth: birthOf(r.chart) }) +
+      `\n${dangsajuFact(r.chart)}` +
       `\n\n[리포트]\n${sectionsText(r.paid ? r.sections : r.sections.filter((s) => !s.locked))}`;
     return { facts, label: name };
   }
